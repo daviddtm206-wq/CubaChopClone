@@ -1,3 +1,4 @@
+import { useLocation } from "wouter";
 import { Card } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Store, Users, Share2, ArrowRight } from "lucide-react";
@@ -28,6 +29,8 @@ function OpportunityCard({ icon: Icon, title, description, buttonText, onClick, 
 }
 
 export default function OpportunitiesSection() {
+  const [, setLocation] = useLocation();
+
   const opportunities = [
     {
       icon: Store,
@@ -35,6 +38,7 @@ export default function OpportunitiesSection() {
       description: "Lleva tu negocio al siguiente nivel con una tienda online potente, profesional y fácil de gestionar.",
       buttonText: "Registrarme",
       gradient: "bg-gradient-to-br from-primary to-orange-600",
+      action: () => setLocation("/register"),
     },
     {
       icon: Users,
@@ -42,6 +46,7 @@ export default function OpportunitiesSection() {
       description: "Gana dinero generándole ventas a nuestras Tiendas Online. Comisiones atractivas por cada venta.",
       buttonText: "Ser Gestor",
       gradient: "bg-gradient-to-br from-secondary to-teal-600",
+      action: () => setLocation("/register"),
     },
     {
       icon: Share2,
@@ -49,6 +54,7 @@ export default function OpportunitiesSection() {
       description: "Gana dinero por cada cliente de Tiendas Online que nos traigas. Ingresos pasivos garantizados.",
       buttonText: "Ser Afiliado",
       gradient: "bg-gradient-to-br from-violet-500 to-purple-600",
+      action: () => setLocation("/register"),
     },
   ];
 
@@ -68,8 +74,12 @@ export default function OpportunitiesSection() {
           {opportunities.map((opportunity, index) => (
             <OpportunityCard
               key={index}
-              {...opportunity}
-              onClick={() => console.log(`${opportunity.title} clicked`)}
+              icon={opportunity.icon}
+              title={opportunity.title}
+              description={opportunity.description}
+              buttonText={opportunity.buttonText}
+              gradient={opportunity.gradient}
+              onClick={opportunity.action}
             />
           ))}
         </div>

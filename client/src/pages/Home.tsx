@@ -1,3 +1,4 @@
+import { useLocation } from "wouter";
 import Navbar from "@/components/Navbar";
 import HeroSection from "@/components/HeroSection";
 import OpportunitiesSection from "@/components/OpportunitiesSection";
@@ -13,6 +14,8 @@ import CTASection from "@/components/CTASection";
 import Footer from "@/components/Footer";
 
 export default function Home() {
+  const [, setLocation] = useLocation();
+
   const handleNavigation = (section: string) => {
     const element = document.querySelector(section);
     if (element) {
@@ -21,11 +24,11 @@ export default function Home() {
   };
 
   const handleStartClick = () => {
-    console.log("Navigating to registration");
+    setLocation("/register");
   };
 
   const handleContactClick = () => {
-    console.log("Opening WhatsApp contact");
+    window.open("https://wa.me/5350000000", "_blank");
   };
 
   return (
