@@ -1,3 +1,4 @@
+import { Link } from "wouter";
 import { Button } from "@/components/ui/button";
 import { ArrowRight, Sparkles } from "lucide-react";
 import heroBackground from "@assets/generated_images/cuban_marketplace_hero_background.png";
@@ -38,15 +39,16 @@ export default function HeroSection({ onStartClick, onContactClick }: HeroSectio
         </p>
 
         <div className="flex flex-col sm:flex-row items-center justify-center gap-4">
-          <Button
-            size="lg"
-            className="text-lg px-8 py-6 rounded-full shadow-lg shadow-primary/30"
-            onClick={onStartClick}
-            data-testid="button-hero-start"
-          >
-            Quiero Empezar
-            <ArrowRight className="w-5 h-5 ml-2" />
-          </Button>
+          <Link href="/pricing" data-testid="link-hero-pricing">
+            <Button
+              size="lg"
+              className="text-lg px-8 py-6 rounded-full shadow-lg shadow-primary/30"
+              data-testid="button-hero-start"
+            >
+              Quiero Empezar
+              <ArrowRight className="w-5 h-5 ml-2" />
+            </Button>
+          </Link>
           <Button
             variant="outline"
             size="lg"

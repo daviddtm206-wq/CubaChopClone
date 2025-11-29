@@ -7,10 +7,14 @@ interface DemoStoreCardProps {
   description: string;
   icon: typeof Store;
   gradient: string;
-  onClick?: () => void;
+  demoUrl: string;
 }
 
-function DemoStoreCard({ title, description, icon: Icon, gradient, onClick }: DemoStoreCardProps) {
+function DemoStoreCard({ title, description, icon: Icon, gradient, demoUrl }: DemoStoreCardProps) {
+  const handleClick = () => {
+    window.open(demoUrl, "_blank");
+  };
+
   return (
     <Card className="overflow-hidden border-0 shadow-xl hover-elevate group">
       <div className={`h-48 ${gradient} flex items-center justify-center`}>
@@ -22,7 +26,7 @@ function DemoStoreCard({ title, description, icon: Icon, gradient, onClick }: De
         <Button 
           variant="outline" 
           className="w-full group/btn"
-          onClick={onClick}
+          onClick={handleClick}
           data-testid={`button-demo-${title.toLowerCase().replace(/\s/g, '-')}`}
         >
           Ver Tienda Demo
@@ -40,18 +44,21 @@ export default function DemoStoresSection() {
       description: "Una tienda versátil para cualquier tipo de producto físico o digital. Perfecta para ver todas las funcionalidades.",
       icon: Store,
       gradient: "bg-gradient-to-br from-primary to-orange-600",
+      demoUrl: "https://demo.biznecubano.com/",
     },
     {
       title: "Mercadito",
       description: "Ideal para mercados, bodegas y la venta de víveres y productos del hogar. Diseño optimizado para inventarios grandes.",
       icon: ShoppingBag,
       gradient: "bg-gradient-to-br from-secondary to-teal-600",
+      demoUrl: "https://mercadito-demo.biznecubano.com/",
     },
     {
       title: "Comida a Domicilio",
       description: "Perfecta para restaurantes, pizzerías, dulcerías y cualquier negocio de comida. Con gestión de pedidos en tiempo real.",
       icon: UtensilsCrossed,
       gradient: "bg-gradient-to-br from-rose-500 to-pink-600",
+      demoUrl: "https://pizzeria-demo.biznecubano.com/",
     },
   ];
 
@@ -71,8 +78,11 @@ export default function DemoStoresSection() {
           {demoStores.map((store, index) => (
             <DemoStoreCard
               key={index}
-              {...store}
-              onClick={() => console.log(`Opening ${store.title} demo`)}
+              title={store.title}
+              description={store.description}
+              icon={store.icon}
+              gradient={store.gradient}
+              demoUrl={store.demoUrl}
             />
           ))}
         </div>

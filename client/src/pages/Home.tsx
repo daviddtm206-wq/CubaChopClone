@@ -11,6 +11,7 @@ import DemoStoresSection from "@/components/DemoStoresSection";
 import FAQSection from "@/components/FAQSection";
 import NewsletterSection from "@/components/NewsletterSection";
 import CTASection from "@/components/CTASection";
+import SocialMediaSection from "@/components/SocialMediaSection";
 import Footer from "@/components/Footer";
 
 export default function Home() {
@@ -47,6 +48,7 @@ export default function Home() {
         <TestimonialsSection />
         <DemoStoresSection />
         <FAQSection />
+        <SocialMediaSection />
         <CTASection onStartClick={handleStartClick} />
         <NewsletterSection />
       </main>

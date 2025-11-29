@@ -15,12 +15,8 @@ localPort = 5000
 externalPort = 80
 
 [[ports]]
-localPort = 43207
+localPort = 45311
 externalPort = 3001
-
-[[ports]]
-localPort = 44721
-externalPort = 3002
 
 [[ports]]
 localPort = 46593
@@ -52,3 +48,4 @@ waitForPort = 5000
 
 [agent]
 integrations = ["javascript_database:1.0.0"]
+expertMode = true

@@ -1,8 +1,9 @@
 import { useState } from "react";
+import { Link } from "wouter";
 import { Card } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Avatar, AvatarFallback } from "@/components/ui/avatar";
-import { ChevronLeft, ChevronRight, Star } from "lucide-react";
+import { ChevronLeft, ChevronRight, Star, Sparkles } from "lucide-react";
 
 interface Testimonial {
   name: string;
@@ -124,6 +125,15 @@ export default function TestimonialsSection() {
             >
               <ChevronRight className="w-4 h-4" />
             </Button>
+          </div>
+
+          <div className="text-center mt-8">
+            <Link href="/reviews" data-testid="link-view-more-reviews">
+              <Button variant="outline" className="gap-2" data-testid="button-view-more-reviews">
+                <Sparkles className="w-4 h-4" />
+                Ver más reseñas
+              </Button>
+            </Link>
           </div>
         </div>
       </div>

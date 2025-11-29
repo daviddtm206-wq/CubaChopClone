@@ -1,3 +1,4 @@
+import { Link } from "wouter";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { 
@@ -81,10 +82,12 @@ export default function CategoriesSection() {
         </div>
 
         <div className="text-center">
-          <Button variant="outline" size="lg" data-testid="button-view-all-categories">
-            Ver Listado Completo
-            <ChevronRight className="w-4 h-4 ml-2" />
-          </Button>
+          <Link href="/listado-de-tiendas" data-testid="link-store-list">
+            <Button variant="outline" size="lg" data-testid="button-view-all-categories">
+              Ver Listado Completo
+              <ChevronRight className="w-4 h-4 ml-2" />
+            </Button>
+          </Link>
         </div>
       </div>
     </section>
