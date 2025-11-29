@@ -26,22 +26,42 @@ export default function Login() {
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
+    
+    if (!formData.email || !formData.password) {
+      toast({
+        title: "Error",
+        description: "Por favor completa todos los campos",
+        variant: "destructive",
+      });
+      return;
+    }
+    
     setIsLoading(true);
     
     try {
-      const response = await apiRequest("POST", "/api/stores/login", formData);
-      const store = await response.json();
+      const response = await fetch("/api/stores/login", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(formData),
+      });
       
-      localStorage.setItem("currentStore", JSON.stringify(store));
+      const data = await response.json();
+      
+      if (!response.ok) {
+        throw new Error(data.message || "Error al iniciar sesión");
+      }
+      
+      localStorage.setItem("currentStore", JSON.stringify(data));
       toast({
         title: "Bienvenido",
-        description: `Has iniciado sesión en ${store.name}`,
+        description: `Has iniciado sesión en ${data.name}`,
       });
       setLocation("/dashboard");
     } catch (error) {
+      const message = error instanceof Error ? error.message : "Credenciales incorrectas";
       toast({
         title: "Error",
-        description: "Credenciales incorrectas",
+        description: message,
         variant: "destructive",
       });
     } finally {
