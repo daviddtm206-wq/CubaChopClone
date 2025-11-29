@@ -4,12 +4,16 @@ import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Card } from "@/components/ui/card";
 import { ArrowLeft, Store, Loader2 } from "lucide-react";
-import { Link } from "wouter";
+import { Link, useLocation } from "wouter";
+import { useToast } from "@/hooks/use-toast";
+import { apiRequest } from "@/lib/queryClient";
 
 export default function Register() {
+  const { toast } = useToast();
+  const [, setLocation] = useLocation();
   const [isLoading, setIsLoading] = useState(false);
   const [formData, setFormData] = useState({
-    storeName: "",
+    name: "",
     ownerName: "",
     email: "",
     phone: "",
@@ -26,12 +30,53 @@ export default function Register() {
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
+    
+    if (formData.password !== formData.confirmPassword) {
+      toast({
+        title: "Error",
+        description: "Las contraseñas no coinciden",
+        variant: "destructive",
+      });
+      return;
+    }
+
+    if (formData.password.length < 6) {
+      toast({
+        title: "Error",
+        description: "La contraseña debe tener al menos 6 caracteres",
+        variant: "destructive",
+      });
+      return;
+    }
+
     setIsLoading(true);
     
-    setTimeout(() => {
+    try {
+      const response = await apiRequest("POST", "/api/stores/register", formData);
+      const store = await response.json();
+      
+      localStorage.setItem("currentStore", JSON.stringify(store));
+      toast({
+        title: "Tienda creada",
+        description: `Tu tienda "${store.name}" ha sido creada exitosamente`,
+      });
+      setLocation("/dashboard");
+    } catch (error: any) {
+      let message = "Error al crear la tienda";
+      try {
+        const errorData = await error.json?.();
+        if (errorData?.message) {
+          message = errorData.message;
+        }
+      } catch {}
+      toast({
+        title: "Error",
+        description: message,
+        variant: "destructive",
+      });
+    } finally {
       setIsLoading(false);
-      alert("¡Registro exitoso! Tu tienda ha sido creada.");
-    }, 1500);
+    }
   };
 
   return (
@@ -57,14 +102,15 @@ export default function Register() {
 
           <form onSubmit={handleSubmit} className="space-y-4">
             <div className="space-y-2">
-              <Label htmlFor="storeName">Nombre de tu tienda</Label>
+              <Label htmlFor="name">Nombre de tu tienda</Label>
               <Input
-                id="storeName"
-                name="storeName"
+                id="name"
+                name="name"
                 placeholder="Mi Tienda Cubana"
-                value={formData.storeName}
+                value={formData.name}
                 onChange={handleChange}
                 required
+                data-testid="input-store-name"
               />
             </div>
 
@@ -77,6 +123,7 @@ export default function Register() {
                 value={formData.ownerName}
                 onChange={handleChange}
                 required
+                data-testid="input-owner-name"
               />
             </div>
 
@@ -90,11 +137,12 @@ export default function Register() {
                 value={formData.email}
                 onChange={handleChange}
                 required
+                data-testid="input-email"
               />
             </div>
 
             <div className="space-y-2">
-              <Label htmlFor="phone">Teléfono</Label>
+              <Label htmlFor="phone">Teléfono (WhatsApp)</Label>
               <Input
                 id="phone"
                 name="phone"
@@ -103,6 +151,7 @@ export default function Register() {
                 value={formData.phone}
                 onChange={handleChange}
                 required
+                data-testid="input-phone"
               />
             </div>
 
@@ -112,10 +161,12 @@ export default function Register() {
                 id="password"
                 name="password"
                 type="password"
-                placeholder="••••••••"
+                placeholder="Mínimo 6 caracteres"
                 value={formData.password}
                 onChange={handleChange}
                 required
+                minLength={6}
+                data-testid="input-password"
               />
             </div>
 
@@ -125,10 +176,11 @@ export default function Register() {
                 id="confirmPassword"
                 name="confirmPassword"
                 type="password"
-                placeholder="••••••••"
+                placeholder="Repite tu contraseña"
                 value={formData.confirmPassword}
                 onChange={handleChange}
                 required
+                data-testid="input-confirm-password"
               />
             </div>
 
@@ -137,6 +189,7 @@ export default function Register() {
               className="w-full mt-6" 
               size="lg"
               disabled={isLoading}
+              data-testid="button-register-submit"
             >
               {isLoading ? (
                 <>
@@ -150,7 +203,10 @@ export default function Register() {
           </form>
 
           <p className="text-center text-sm text-muted-foreground mt-6">
-            Al registrarte aceptas nuestros términos y condiciones
+            ¿Ya tienes una tienda?{" "}
+            <Link href="/login" className="text-primary hover:underline">
+              Iniciar sesión
+            </Link>
           </p>
         </Card>
       </div>
